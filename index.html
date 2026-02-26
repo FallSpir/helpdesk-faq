@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HelpDesk — Frequently Asked Questions support system">
+  <title>HelpDesk — FAQ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body itemscope itemtype="https://schema.org/WebPage">
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="header" itemprop="header">
+    <nav class="header__nav">
+      <a href="/" class="header__logo">
+        <img src="images/logo.png" alt="HelpDesk logo">
+      </a>
+      <ul class="header__menu">
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contacts">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main" id="main" itemprop="mainContent">
+
+    <section class="faq" id="faq" itemscope itemtype="https://schema.org/FAQPage">
+
+      <h1 class="faq__title">Frequently Asked Questions</h1>
+
+      <article class="faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">What is a Payment Gateway?</h2>
+        <div class="faq__answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">A payment gateway is an e-commerce service that processes online payments for online as well as offline businesses. Payment gateways help accept payments by transferring key information from merchant websites to banks, card associations and online wallet players.</p>
+        </div>
+      </article>
+
+      <article class="faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">Do I need to pay to Instapay even when there is no transaction going on in my business?</h2>
+        <div class="faq__answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">No, you do not need to pay Instapay where there is no transaction happening. With one of the lowest transaction charges in the industry, pay only when you get paid!</p>
+        </div>
+      </article>
+
+      <article class="faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">What platforms does ACME payment gateway support?</h2>
+        <div class="faq__answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Instapay helps you accept online payments from customers across Desktop, Mobile web, Android and iOS globally.</p>
+        </div>
+      </article>
+
+      <article class="faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">Does ACME provide international payments support?</h2>
+        <div class="faq__answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Yes, Instapay provides support for international payments. We support all major international currencies including USD, EUR, GBP and more.</p>
+        </div>
+      </article>
+
+      <article class="faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">Is there any setup fee or annual maintainance fee that I need to pay regularly?</h2>
+        <div class="faq__answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">We do not charge for the setup and annual maintainance. You only pay for the plan that you are opting to.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="about" id="about" itemscope itemtype="https://schema.org/Organization">
+      <h2 class="about__title" itemprop="name">HelpDesk Support</h2>
+      <p itemprop="description">Professional support service for resolving any of your questions.</p>
+      <figure class="about__figure">
+        <img src="images/team.jpg" alt="HelpDesk support team at work" itemprop="image">
+        <figcaption>Our team is ready to help you 24/7</figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <aside class="sidebar">
+    <h3 class="sidebar__title">Question Categories</h3>
+    <nav class="sidebar__nav" aria-label="FAQ categories">
+      <ul>
+        <li><a href="#">Technical Issues</a></li>
+        <li><a href="#">Creating Tickets</a></li>
+        <li><a href="#">Account & Access</a></li>
+        <li><a href="#">Billing</a></li>
+      </ul>
+    </nav>
+    <figure class="sidebar__figure">
+      <img src="images/support.jpg" alt="Support specialist at their workstation">
+      <figcaption>We are always here for you</figcaption>
+    </figure>
+  </aside>
+
+  <footer class="footer" id="contacts" itemscope itemtype="https://schema.org/WPFooter">
+    <div class="footer__container">
+      <address class="footer__address">
+        Email: support@helpdesk.com<br>
+        Phone: +1-XXX-XXX-XXXX
+      </address>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+      <time datetime="2026">© 2026 HelpDesk. All rights reserved.</time>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

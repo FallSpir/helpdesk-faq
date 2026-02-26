@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!-- Объявление типа документа — обязательно для HTML5 -->
+<html lang="en">
+<!-- lang="en" — атрибут языка страницы, важен для доступности и SEO -->
+
+<head>
+  <!-- Кодировка UTF-8 — поддержка всех символов -->
+  <meta charset="UTF-8">
+
+  <!-- Адаптивность под мобильные устройства -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Описание страницы для поисковиков -->
+  <meta name="description" content="HelpDesk — Frequently Asked Questions support system">
+
+  <title>HelpDesk — FAQ</title>
+
+  <!-- Подключение файла стилей (будет в ЛР №3) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- itemscope + itemtype — МИКРОРАЗМЕТКА Schema.org для всей страницы (WebPage) -->
+<body itemscope itemtype="https://schema.org/WebPage">
+
+  <!-- ============================================
+       ТРЕБОВАНИЕ: Skip-link для быстрой навигации
+       Позволяет пользователям с клавиатурой/скринридером
+       пропустить шапку и сразу перейти к контенту
+  ============================================ -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+
+  <!-- ============================================
+       СЕМАНТИЧЕСКИЙ ТЕГ №1: <header>
+       Шапка сайта — содержит логотип и навигацию
+       itemprop="header" — микроразметка Schema.org
+  ============================================ -->
+  <header class="header" itemprop="header">
+
+    <!-- СЕМАНТИЧЕСКИЙ ТЕГ №2: <nav>
+         Навигационный блок — основное меню сайта -->
+    <nav class="header__nav">
+
+      <a href="/" class="header__logo">
+        <!-- ТРЕБОВАНИЕ: Изображение №1 — логотип с alt-атрибутом
+             alt="HelpDesk logo" — описание для скринридеров и если картинка не загрузилась -->
+        <img src="images/logo.png" alt="HelpDesk logo">
+      </a>
+
+      <!-- Список пунктов навигации -->
+      <ul class="header__menu">
+        <!-- ТРЕБОВАНИЕ: осмысленные тексты ссылок (не "нажмите здесь") -->
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contacts">Contacts</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+
+  <!-- ============================================
+       СЕМАНТИЧЕСКИЙ ТЕГ №3: <main>
+       Основной уникальный контент страницы.
+       id="main" — цель для skip-link выше
+       itemprop="mainContent" — микроразметка Schema.org
+  ============================================ -->
+  <main class="main" id="main" itemprop="mainContent">
+
+
+    <!-- ============================================
+         СЕМАНТИЧЕСКИЙ ТЕГ №4: <section>
+         Тематический раздел страницы — FAQ блок
+
+         МИКРОРАЗМЕТКА FAQPage (ТРЕБОВАНИЕ варианта 6):
+         itemscope — говорит что этот элемент описывает объект
+         itemtype="https://schema.org/FAQPage" — тип объекта: страница FAQ
+         Google использует это для отображения вопросов прямо в поиске
+    ============================================ -->
+    <section class="faq" id="faq" itemscope itemtype="https://schema.org/FAQPage">
+
+      <!-- ТРЕБОВАНИЕ: Иерархия заголовков — h1 главный заголовок страницы -->
+      <h1 class="faq__title">Frequently Asked Questions</h1>
+
+
+      <!-- ============================================
+           СЕМАНТИЧЕСКИЙ ТЕГ №5: <article>
+           Самостоятельная единица контента — один вопрос+ответ
+
+           МИКРОРАЗМЕТКА Question (ТРЕБОВАНИЕ: mainEntity — вопросы и ответы):
+           itemprop="mainEntity" — обязательное свойство FAQPage
+           itemtype="https://schema.org/Question" — тип: вопрос
+      ============================================ -->
+      <article class="faq__item"
+               itemscope itemprop="mainEntity"
+               itemtype="https://schema.org/Question">
+
+        <!-- ТРЕБОВАНИЕ: Иерархия заголовков — h2 подзаголовок внутри секции
+             itemprop="name" — текст вопроса для Schema.org -->
+        <h2 class="faq__question" itemprop="name">What is a Payment Gateway?</h2>
+
+        <!-- МИКРОРАЗМЕТКА Answer:
+             itemprop="acceptedAnswer" — обязательное свойство Question
+             itemtype="https://schema.org/Answer" — тип: ответ -->
+        <div class="faq__answer"
+             itemscope itemprop="acceptedAnswer"
+             itemtype="https://schema.org/Answer">
+          <!-- itemprop="text" — текст ответа для Schema.org -->
+          <p itemprop="text">A payment gateway is an e-commerce service that processes online payments for online as well as offline businesses. Payment gateways help accept payments by transferring key information from merchant websites to banks, card associations and online wallet players.</p>
+        </div>
+
+      </article>
+
+
+      <!-- Вопрос 2 — та же структура article > h2 + div[answer] -->
+      <article class="faq__item"
+               itemscope itemprop="mainEntity"
+               itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">Do I need to pay to Instapay even when there is no transaction going on in my business?</h2>
+        <div class="faq__answer"
+             itemscope itemprop="acceptedAnswer"
+             itemtype="https://schema.org/Answer">
+          <p itemprop="text">No, you do not need to pay Instapay where there is no transaction happening. With one of the lowest transaction charges in the industry, pay only when you get paid!</p>
+        </div>
+      </article>
+
+
+      <!-- Вопрос 3 -->
+      <article class="faq__item"
+               itemscope itemprop="mainEntity"
+               itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">What platforms does ACME payment gateway support?</h2>
+        <div class="faq__answer"
+             itemscope itemprop="acceptedAnswer"
+             itemtype="https://schema.org/Answer">
+          <p itemprop="text">Instapay helps you accept online payments from customers across Desktop, Mobile web, Android and iOS globally.</p>
+        </div>
+      </article>
+
+
+      <!-- Вопрос 4 -->
+      <article class="faq__item"
+               itemscope itemprop="mainEntity"
+               itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">Does ACME provide international payments support?</h2>
+        <div class="faq__answer"
+             itemscope itemprop="acceptedAnswer"
+             itemtype="https://schema.org/Answer">
+          <p itemprop="text">Yes, Instapay provides support for international payments. We support all major international currencies including USD, EUR, GBP and more.</p>
+        </div>
+      </article>
+
+
+      <!-- Вопрос 5 -->
+      <article class="faq__item"
+               itemscope itemprop="mainEntity"
+               itemtype="https://schema.org/Question">
+        <h2 class="faq__question" itemprop="name">Is there any setup fee or annual maintainance fee that I need to pay regularly?</h2>
+        <div class="faq__answer"
+             itemscope itemprop="acceptedAnswer"
+             itemtype="https://schema.org/Answer">
+          <p itemprop="text">We do not charge for the setup and annual maintainance. You only pay for the plan that you are opting to.</p>
+        </div>
+      </article>
+
+    </section>
+    <!-- Конец section.faq / FAQPage -->
+
+
+    <!-- ============================================
+         Второй <section> — блок об организации
+
+         МИКРОРАЗМЕТКА Organization (ТРЕБОВАНИЕ варианта 6):
+         itemtype="https://schema.org/Organization"
+         Говорит поисковикам что здесь описана организация
+    ============================================ -->
+    <section class="about" id="about"
+             itemscope itemtype="https://schema.org/Organization">
+
+      <!-- ТРЕБОВАНИЕ: Иерархия заголовков — h2 -->
+      <h2 class="about__title" itemprop="name">HelpDesk Support</h2>
+
+      <!-- itemprop="description" — описание организации для Schema.org -->
+      <p itemprop="description">Professional support service for resolving any of your questions.</p>
+
+      <!-- СЕМАНТИЧЕСКИЙ ТЕГ №6: <figure>
+           Блок с изображением и подписью -->
+      <figure class="about__figure">
+
+        <!-- ТРЕБОВАНИЕ: Изображение №2 с alt-атрибутом
+             itemprop="image" — фото организации для Schema.org -->
+        <img src="images/team.jpg"
+             alt="HelpDesk support team at work"
+             itemprop="image">
+
+        <!-- СЕМАНТИЧЕСКИЙ ТЕГ: <figcaption>
+             Подпись к изображению -->
+        <figcaption>Our team is ready to help you 24/7</figcaption>
+
+      </figure>
+
+    </section>
+
+  </main>
+  <!-- Конец <main> -->
+
+
+  <!-- ============================================
+       СЕМАНТИЧЕСКИЙ ТЕГ №7: <aside>
+       Боковая панель — дополнительный контент,
+       не являющийся основным содержимым страницы
+  ============================================ -->
+  <aside class="sidebar">
+
+    <!-- ТРЕБОВАНИЕ: Иерархия заголовков — h3 (третий уровень) -->
+    <h3 class="sidebar__title">Question Categories</h3>
+
+    <!-- Второй <nav> на странице — навигация по категориям
+         aria-label — поясняет назначение nav для скринридеров -->
+    <nav class="sidebar__nav" aria-label="FAQ categories">
+      <ul>
+        <!-- ТРЕБОВАНИЕ: осмысленные тексты ссылок -->
+        <li><a href="#">Technical Issues</a></li>
+        <li><a href="#">Creating Tickets</a></li>
+        <li><a href="#">Account & Access</a></li>
+        <li><a href="#">Billing</a></li>
+      </ul>
+    </nav>
+
+    <!-- Второй <figure> в aside -->
+    <figure class="sidebar__figure">
+      <!-- ТРЕБОВАНИЕ: Изображение №3 с alt-атрибутом -->
+      <img src="images/support.jpg"
+           alt="Support specialist at their workstation">
+      <figcaption>We are always here for you</figcaption>
+    </figure>
+
+  </aside>
+
+
+  <!-- ============================================
+       СЕМАНТИЧЕСКИЙ ТЕГ №8: <footer>
+       Подвал сайта — контакты, копирайт, навигация
+       itemtype="https://schema.org/WPFooter" — микроразметка подвала
+  ============================================ -->
+  <footer class="footer" id="contacts"
+          itemscope itemtype="https://schema.org/WPFooter">
+
+    <div class="footer__container">
+
+      <!-- СЕМАНТИЧЕСКИЙ ТЕГ: <address>
+           Контактная информация — семантически правильный тег для адресов -->
+      <address class="footer__address">
+        Email: support@helpdesk.com<br>
+        Phone: +1-XXX-XXX-XXXX
+      </address>
+
+      <!-- Третий <nav> — навигация в подвале -->
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+
+      <!-- СЕМАНТИЧЕСКИЙ ТЕГ: <time>
+           datetime="2024" — машиночитаемый формат даты для поисковиков -->
+      <time datetime="2024">© 2024 HelpDesk. All rights reserved.</time>
+
+    </div>
+
+  </footer>
+
+  <!-- Подключение JS файла (пока пустой, для будущих лаб) -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>
